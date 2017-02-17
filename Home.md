@@ -17,6 +17,7 @@ Device | BeagleBone Black | Raspberry Pi 3
 ADC | Present | Not Present
 GPIO | Present | Present
 I2C | Present | Present
+LED | Present | Not Present
 PWM | Present | Not Present
 SPI | Present | Present
 
