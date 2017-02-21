@@ -6,6 +6,8 @@ Note that each embedded computer has its own set of devices so just because the 
 ##Note
 At this point, this library should not be considered to be "production quality" in any way.  You're welcome to use it at your own risk, but it may be more useful as examples of how to accomplish things.  This is one thing that I missed when developing this library.
 
+The library has grown rather than having an initial grand design.  As a result there are some vestiges of old non-object oriented software from my initial testing.  The naming may not be entirely consistent.  This should eventually be cleaned up.
+
 ##Architecture
 I am in the process of restructuring the library in order to make it easier to port to non-Linux devices.  Currently only SPI and GPIO have been converted.
 
