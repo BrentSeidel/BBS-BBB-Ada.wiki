@@ -4,9 +4,20 @@ Welcome to the Wiki for my Ada library for accessing bits of embedded computers.
 Note that each embedded computer has its own set of devices so just because the code compiles your program may not work.  On Linux, if the devices are present, porting should be just making sure that the device files are present and correct.
 
 ##Note
-At this point, this library should not be considered to be "production quality" in any way.  You're welcome to use it at your own risk, but it may be more useful as examples of how to accomplish things.  This is one thing that I miss in developing this library.
+At this point, this library should not be considered to be "production quality" in any way.  You're welcome to use it at your own risk, but it may be more useful as examples of how to accomplish things.  This is one thing that I missed when developing this library.
 
+##Architecture
 I am in the process of restructuring the library in order to make it easier to port to non-Linux devices.  Currently only SPI and GPIO have been converted.
+
+Everything in this library is in the BBS.embed package.  This package contains a few definitions that are common to most of the other elements in this library.
+
+Each of the basic SOC device classes has an abstract base class that defines the operations expected for any device.  Then there is a concrete class for anything that implements this.  Currently, the only supported architecture is linux.  Thus, for example:
+
+Abstract Class | Concrete Class
+---------------|---------------
+BBS.embed.GPIO | BBS.embed.GPIO.Linux
+
+In your software, you would define your variables as the abstract class type and then use the concrete class to initialize the object.  Then when porting your software, all you should need to do is to change the initialization code.
 
 Some of the devices, particularly I2C and SPI, can have other devices that depend on them.  The collection of supported devices mainly depends on my own interests.  I can only afford the time and money to play with a limited number of toys.
 
@@ -14,10 +25,10 @@ The table below needs to be updated to include all the supported devices and lin
 
 Device | BeagleBone Black | Raspberry Pi 3
 -------|------------------|---------------
-ADC | Present | Not Present
-GPIO | Present | Present
-I2C | Present | Present
-LED | Present | Not Present
-PWM | Present | Not Present
-SPI | Present | Present
+[ADC] | Present | Not Present
+[GPIO] | Present | Present
+[I2C] | Present | Present
+[LED] | Present | Not Present
+[PWM] | Present | Not Present
+[SPI] | Present | Present
 
