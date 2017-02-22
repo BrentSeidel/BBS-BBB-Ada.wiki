@@ -13,7 +13,7 @@ I am in the process of restructuring the library in order to make it easier to p
 
 Everything in this library is in the BBS.embed package.  This package contains a few definitions that are common to most of the other elements in this library.
 
-Each of the basic SOC device classes has an abstract base class that defines the operations expected for any device.  Then there is a concrete class for anything that implements this.  Currently, the only supported architecture is linux.  Thus, for example:
+Each of the basic SOC device classes has an abstract base class that defines the operations expected for any device.  Then there is a concrete class for anything that implements this.  Currently, the only supported architecture is linux.  Thus, for [[example|example-gpio]]:
 
 Abstract Class | Concrete Class
 ---------------|---------------
