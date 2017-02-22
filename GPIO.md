@@ -32,3 +32,22 @@ Set the value of an output GPIO.
 Read the value of an input GPIO.
 
 The `configure` methods still have a Linux flavor to them.  It is likely that they will eventually be moved out of the abstract base class.
+
+Using the following code to toggle a gpio as fast as possible:
+```Ada
+loop
+   gpio.set(1);
+   gpio.set(0);
+end loop;
+```
+
+I got the following results:
+
+| System | Frequency |
+|--------|-----------|
+| BeagleBone Black | 60 kHz |
+| Raspberry PI 3 | 160 kHz |
+
+Note that the times are only approximate and can vary greatly depending on other processing on the processor.
+
+By way of comparison, an Arduino Mega 2560 got 126.6kHz or 128.2kHz (it toggled between the two as I measured it) in a similar tight loop using digitalWrite().  If you need fairly consistent timing, it is better to use an Arduino or something similar that has no OS (or a real-time OS).
