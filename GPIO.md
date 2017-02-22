@@ -31,4 +31,4 @@ Set the value of an output GPIO.
 ```
 Read the value of an input GPIO.
 
-The `configure' methods still have a Linux flavor to them.  It is likely that they will eventually be moved out of the abstract base class.
+The `configure` methods still have a Linux flavor to them.  It is likely that they will eventually be moved out of the abstract base class.
