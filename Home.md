@@ -27,7 +27,7 @@ The table below needs to be updated to include all the supported devices and lin
 
 Device | BeagleBone Black | Raspberry Pi 3
 -------|------------------|---------------
-[[ADC]] | Present | Not Present
+[[AIN]] | Present | Not Present
 [[GPIO]] | Present | Present
 [[I2C]] | Present | Present
 [[LED]] | Present | Not Present
